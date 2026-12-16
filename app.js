@@ -44,6 +44,9 @@ function loadState() {
     customSpeakPrompts: [],
     customQuizzes: [],
     usingCustomQuiz: false,
+    completedLessons: [],
+    activeStageId: "stage-1",
+    openWeekId: "w1",
     adaptiveErrors: [
       "Mẫu câu Việt–Anh (please help + V, list down)",
       "Thiếu 'to' trong need sb to V",
@@ -1218,10 +1221,158 @@ document.getElementById("btn-restore").addEventListener("click", () => {
   }
 });
 
+// =========================================================================
+// WEEKLY INTERACTIVE ROADMAP (3 STAGES · 24 WEEKS · 40 DETAILED LESSONS)
+// =========================================================================
+function renderWeeklyRoadmap() {
+  const stages = window.VANN_ROADMAP || [];
+  if (!stages.length) return;
+  if (!Array.isArray(state.completedLessons)) state.completedLessons = [];
+  const activeStageId = state.activeStageId || "stage-1";
+  const stage = stages.find((s) => s.stageId === activeStageId) || stages[0];
+
+  // Overall Stage 1 counter (40 lessons)
+  const stage1Ids = stages[0].weeks.flatMap((w) => w.lessons.map((l) => l.id));
+  const stage1Done = stage1Ids.filter((id) => state.completedLessons.includes(id)).length;
+  document.getElementById("roadmap-total-progress").textContent = `Chặng 1: ${stage1Done}/${stage1Ids.length} buổi`;
+
+  // Stage Tabs
+  const tabsEl = document.getElementById("stage-tabs");
+  tabsEl.innerHTML = stages
+    .map(
+      (s, i) => `
+      <button class="stage-tab-btn ${s.stageId === stage.stageId ? "active" : ""}" data-stage-id="${s.stageId}">
+        Chặng ${i + 1}<br/><small style="font-weight:600;opacity:0.9">Tuần ${s.weeks[0].weekNum}–${s.weeks[s.weeks.length - 1].weekNum}</small>
+      </button>`
+    )
+    .join("");
+  tabsEl.querySelectorAll("[data-stage-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.activeStageId = btn.dataset.stageId;
+      const targetStage = stages.find((x) => x.stageId === state.activeStageId);
+      if (targetStage && targetStage.weeks.length) {
+        state.openWeekId = targetStage.weeks[0].weekId;
+      }
+      saveState();
+      renderWeeklyRoadmap();
+    });
+  });
+
+  // Stage Banner
+  document.getElementById("stage-banner").innerHTML = `
+    <div class="stage-banner-title">${stage.badge} — ${stage.title}</div>
+    <p class="stage-banner-goal">🎯 ${stage.goal}</p>
+  `;
+
+  // Weeks Accordion
+  const accEl = document.getElementById("weeks-accordion");
+  const tabLabelMap = {
+    "view-write": "✍️ Mở tab Viết",
+    "view-speak": "🎙️ Mở tab Nói",
+    "view-vocab": "🃏 Mở Từ vựng",
+    "view-quiz": "🎯 Làm Quiz"
+  };
+
+  accEl.innerHTML = stage.weeks
+    .map((w) => {
+      const isOpen = state.openWeekId === w.weekId;
+      const hasDetailed = Array.isArray(w.lessons) && w.lessons.length > 0;
+      let progText = "";
+      let isWeekDone = false;
+
+      if (hasDetailed) {
+        const doneCount = w.lessons.filter((l) => state.completedLessons.includes(l.id)).length;
+        progText = `${doneCount}/${w.lessons.length}`;
+        isWeekDone = doneCount === w.lessons.length;
+      } else {
+        isWeekDone = state.completedLessons.includes(w.weekId);
+        progText = isWeekDone ? "✓ Xong" : "5 buổi";
+      }
+
+      const bodyHtml = hasDetailed
+        ? w.lessons
+            .map((l) => {
+              const done = state.completedLessons.includes(l.id);
+              return `
+              <div class="lesson-item ${done ? "done" : ""}">
+                <div class="lesson-top-row">
+                  <span class="lesson-num-badge">Buổi ${l.num} · ${l.skill}</span>
+                  ${l.review3 ? `<span class="lesson-milestone">⭐ Kiểm tra 3 buổi</span>` : ""}
+                  ${l.review12 ? `<span class="lesson-milestone eval12">📊 Đánh giá 12 buổi</span>` : ""}
+                </div>
+                <div class="lesson-title">${l.title}</div>
+                <p class="lesson-goal">${l.goal}</p>
+                <div class="lesson-source">📚 Nguồn đối chứng: ${l.source}</div>
+                <div class="lesson-actions">
+                  <button class="btn-jump-tab" data-jump-tab="${l.tab}">${tabLabelMap[l.tab] || "Bắt đầu"}</button>
+                  <button class="btn-lesson-done" data-done-id="${l.id}" data-xp="20">${done ? "✓ Đã xong" : "Đánh dấu xong (+20 XP)"}</button>
+                </div>
+              </div>`;
+            })
+            .join("")
+        : `
+          <div class="lesson-item ${isWeekDone ? "done" : ""}">
+            <p class="lesson-goal" style="color:var(--text);font-weight:600;">${w.summary}</p>
+            <div class="lesson-source">📚 Sách gốc D:\\1. ENGLISH: ${w.source}</div>
+            <div class="lesson-actions">
+              <button class="btn-jump-tab" data-jump-tab="view-write">✍️ Viết AI</button>
+              <button class="btn-jump-tab" data-jump-tab="view-speak">🎙️ Nói AI</button>
+              <button class="btn-lesson-done" data-done-id="${w.weekId}" data-xp="50">${isWeekDone ? "✓ Xong tuần" : "Hoàn thành tuần (+50 XP)"}</button>
+            </div>
+          </div>`;
+
+      return `
+        <div class="week-box ${isOpen ? "open" : ""}">
+          <button class="week-header" data-toggle-week="${w.weekId}">
+            <div class="week-header-left">
+              <span class="week-num-tag">Tuần ${w.weekNum}</span>
+              <span class="week-title-text">${w.title}</span>
+            </div>
+            <div class="week-header-right">
+              <span class="week-prog-pill ${isWeekDone ? "done" : ""}">${progText}</span>
+              <span class="week-chevron">▼</span>
+            </div>
+          </button>
+          <div class="week-body">${bodyHtml}</div>
+        </div>`;
+    })
+    .join("");
+
+  accEl.querySelectorAll("[data-toggle-week]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const wid = btn.dataset.toggleWeek;
+      state.openWeekId = state.openWeekId === wid ? "" : wid;
+      saveState();
+      renderWeeklyRoadmap();
+    });
+  });
+
+  accEl.querySelectorAll("[data-jump-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.jumpTab));
+  });
+
+  accEl.querySelectorAll("[data-done-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.doneId;
+      const xp = parseInt(btn.dataset.xp || "20", 10);
+      if (state.completedLessons.includes(id)) {
+        state.completedLessons = state.completedLessons.filter((x) => x !== id);
+        saveState();
+        renderWeeklyRoadmap();
+      } else {
+        state.completedLessons.push(id);
+        addProgress(xp, `🎉 Tuyệt vời! Hoàn thành tiến độ lộ trình (+${xp} XP)!`);
+        renderWeeklyRoadmap();
+      }
+    });
+  });
+}
+
 function renderAll() {
   initWritingLab();
   initSpeakingLab();
   renderDashboard();
+  renderWeeklyRoadmap();
   renderFlashcard();
   renderQuiz();
   renderPronunciation();

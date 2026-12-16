@@ -79,6 +79,21 @@
           </div>
         </div>
 
+        <!-- Weekly Interactive Roadmap Card (3 Stages · 24 Weeks) -->
+        <div class="card weekly-roadmap-card" id="weekly-roadmap-card">
+          <div class="card-header-row">
+            <div>
+              <h2 class="card-title">📅 Lộ trình học từng tuần</h2>
+              <p class="card-desc" style="margin:2px 0 0;">3 Chặng · 24 Tuần · Học hàng ngày thoải mái không khóa ngày!</p>
+            </div>
+            <span class="chip-soft" id="roadmap-total-progress">0/40 buổi</span>
+          </div>
+
+          <div class="stage-tabs" id="stage-tabs"></div>
+          <div class="stage-banner" id="stage-banner"></div>
+          <div class="weeks-accordion" id="weeks-accordion"></div>
+        </div>
+
         <!-- Adaptive Coach Card (Updates automatically after every Writing/Speaking session!) -->
         <div class="card adaptive-card">
           <div class="card-header-row">
@@ -435,6 +450,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="./data.js"></script>
+  <script src="./roadmap-data.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
