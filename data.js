@@ -10,11 +10,11 @@ window.VANN_DATA = {
     role: "Brand Manager · Retail",
     currentLevel: "B1+",
     targetLevel: "B2+",
-    lastUpdated: "16/12/2026",
-    lessonsCompleted: 2, // 00A + 00B
-    nextLessonTitle: "Bài 01 — Viết Email công việc chuẩn quốc tế & Xóa lỗi Việt–Anh",
-    review3Counter: 0, // 0/3 (bắt đầu đếm từ Bài 01)
-    review12Counter: 0 // 0/12 (bắt đầu đếm từ Bài 01)
+    lastUpdated: "17/12/2026",
+    lessonsCompleted: 2,
+    nextLessonTitle: "Chu kỳ 1 (Bài 01 – Bài 03): Email chuẩn quốc tế · Họp team Marketing · Product Launch",
+    review3Counter: 0,
+    review12Counter: 0
   },
 
   skills: [
@@ -280,6 +280,175 @@ window.VANN_DATA = {
       exampleVi: "Tôi thường đi dạo một chút mỗi khi bị bí ý tưởng.",
       tag: "Bài 00B · Marketing",
       source: "Sửa bài Nói 00B"
+    },
+    // === BÀI 01: EMAIL CHUẨN QUỐC TẾ (Market Leader Pre-Inter Writing File p.133) ===
+    {
+      id: "fc-21",
+      phrase: "Please feel free to...",
+      ipa: "/pliːz fiːl friː tuː/",
+      stress: "feel FREE to",
+      meaning: "'Bạn cứ thoải mái...' — Câu mở lời cực lịch sự & tự nhiên trong email",
+      example: "Please feel free to reach out if you have any questions about the brief.",
+      exampleVi: "Bạn cứ thoải mái liên hệ nếu có câu hỏi nào về bản brief nhé.",
+      tag: "Bài 01 · Email",
+      source: "Market Leader Pre-Inter, Writing File p.133"
+    },
+    {
+      id: "fc-22",
+      phrase: "I look forward to + V-ing",
+      ipa: "/aɪ lʊk ˈfɔː.wəd tuː/",
+      stress: "look FOR-ward to (+ V-ing!)",
+      meaning: "'Tôi rất mong chờ...' — Chú ý: sau 'to' ở đây dùng V-ing (hearing/working)!",
+      example: "I look forward to hearing your thoughts before 4 PM today.",
+      exampleVi: "Tôi rất mong nhận được ý kiến của bạn trước 4 giờ chiều nay.",
+      tag: "Bài 01 · Email",
+      source: "Cambridge Dictionary",
+      sourceUrl: "https://dictionary.cambridge.org/dictionary/english/look-forward-to-sth"
+    },
+    {
+      id: "fc-23",
+      phrase: "Could you please confirm...?",
+      ipa: "/kʊd juː pliːz kənˈfɜːm/",
+      stress: "con-FIRM (nhấn âm 2)",
+      meaning: "'Bạn vui lòng xác nhận... được không?' — Thay thế hoàn toàn cho 'please help confirm'",
+      example: "Could you please confirm the final budget by Thursday afternoon?",
+      exampleVi: "Bạn vui lòng xác nhận ngân sách cuối cùng trước chiều thứ Năm được không?",
+      tag: "Bài 01 · Email",
+      source: "Bài 01 · Xóa lỗi Việt–Anh"
+    },
+    // === BÀI 02: HỌP TEAM MARKETING (Market Leader Pre-Inter Unit 4, p.39) ===
+    {
+      id: "fc-24",
+      phrase: "The main aim of the meeting is to...",
+      ipa: "/ðə meɪn eɪm əv ðə ˈmiː.tɪŋ/",
+      stress: "MAIN aim of the MEE-ting",
+      meaning: "'Mục tiêu chính của buổi họp hôm nay là...' — Câu mở đầu cuộc họp chuyên nghiệp",
+      example: "The main aim of the meeting is to finalize our Q3 launch date.",
+      exampleVi: "Mục tiêu chính của buổi họp là chốt ngày ra mắt Quý 3.",
+      tag: "Bài 02 · Họp",
+      source: "Market Leader Pre-Inter, Unit 4 p.39"
+    },
+    {
+      id: "fc-25",
+      phrase: "I'm in favour of...",
+      ipa: "/aɪm ɪn ˈfeɪ.vər əv/",
+      stress: "in FAY-vor of",
+      meaning: "'Tôi ủng hộ / nghiêng về phương án...' — Cách nêu quan điểm tinh tế khi họp",
+      example: "I'm in favour of launching the campaign in early March.",
+      exampleVi: "Tôi ủng hộ việc tung chiến dịch vào đầu tháng Ba.",
+      tag: "Bài 02 · Họp",
+      source: "Market Leader Pre-Inter, Unit 4 p.39"
+    },
+    {
+      id: "fc-26",
+      phrase: "Let's get back to the point",
+      ipa: "/lets ɡet bæk tuː ðə pɔɪnt/",
+      stress: "get BACK to the POINT",
+      meaning: "'Mình quay lại trọng tâm chính nhé' — Cực hữu ích khi cuộc họp bị lạc đề",
+      example: "Good idea, but let's get back to the point — we need to decide the target outlets first.",
+      exampleVi: "Ý hay đấy, nhưng mình quay lại trọng tâm nhé — cần chốt kênh bán trước đã.",
+      tag: "Bài 02 · Họp",
+      source: "Market Leader Pre-Inter, Unit 4 p.39"
+    },
+    {
+      id: "fc-27",
+      phrase: "I'm afraid I don't agree",
+      ipa: "/aɪm əˈfreɪd aɪ dəʊnt əˈɡriː/",
+      stress: "a-FRAID I don't a-GREE",
+      meaning: "'Tôi e là tôi không đồng tình lắm' — Cách phản biện lịch sự trong cuộc họp",
+      example: "I'm afraid I don't agree with cutting the digital budget this quarter.",
+      exampleVi: "Tôi e là tôi không đồng tình với việc cắt ngân sách digital quý này.",
+      tag: "Bài 02 · Họp",
+      source: "Market Leader Pre-Inter, Unit 4 p.39"
+    },
+    {
+      id: "fc-28",
+      phrase: "OK, let's recap...",
+      ipa: "/əʊˈkeɪ lets ˈriː.kæp/",
+      stress: "let's REE-cap",
+      meaning: "'OK, mình tóm tắt lại những gì vừa chốt nhé...' — Kết thúc họp gọn gàng",
+      example: "OK, let's recap our key action items before we wrap up.",
+      exampleVi: "OK, mình tóm tắt lại các đầu việc chính trước khi kết thúc họp nhé.",
+      tag: "Bài 02 · Họp",
+      source: "Market Leader Pre-Inter, Unit 4 p.39"
+    },
+    // === BÀI 03: BRAND MARKETING & PRODUCT LAUNCH (Market Leader Unit 7 p.63 & Unit 12 p.107) ===
+    {
+      id: "fc-29",
+      phrase: "market segment",
+      ipa: "/ˈmɑː.kɪt ˈseɡ.mənt/",
+      stress: "MAR-ket SEG-ment",
+      meaning: "Phân khúc thị trường (nhóm khách hàng có độ tuổi, thu nhập, hành vi tương đồng)",
+      example: "We need to make sure our new range targets the right market segment.",
+      exampleVi: "Chúng ta cần đảm bảo dòng sản phẩm mới nhắm đúng phân khúc thị trường.",
+      tag: "Bài 03 · Marketing",
+      source: "Market Leader Pre-Inter, Unit 7 p.63"
+    },
+    {
+      id: "fc-30",
+      phrase: "market share",
+      ipa: "/ˈmɑː.kɪt ʃeər/",
+      stress: "MAR-ket SHARE",
+      meaning: "Thị phần (tỷ lệ doanh số của thương hiệu trên toàn thị trường)",
+      example: "Our goal this year is to increase our market share by 3%.",
+      exampleVi: "Mục tiêu năm nay của chúng ta là tăng thị phần thêm 3%.",
+      tag: "Bài 03 · Marketing",
+      source: "Market Leader Pre-Inter, Unit 7 p.63"
+    },
+    {
+      id: "fc-31",
+      phrase: "consumer behaviour",
+      ipa: "/kənˈsjuː.mər bɪˈheɪ.vjər/",
+      stress: "con-SU-mer be-HAV-ior",
+      meaning: "Hành vi người tiêu dùng (cách khách hàng tìm hiểu và ra quyết định mua)",
+      example: "Understanding consumer behaviour is key to building an effective campaign.",
+      exampleVi: "Hiểu hành vi người tiêu dùng là chìa khóa xây dựng chiến dịch hiệu quả.",
+      tag: "Bài 03 · Marketing",
+      source: "Market Leader Pre-Inter, Unit 7 p.63"
+    },
+    {
+      id: "fc-32",
+      phrase: "product range",
+      ipa: "/ˈprɒd.ʌkt reɪndʒ/",
+      stress: "PRO-duct RANGE",
+      meaning: "Danh mục / dòng sản phẩm của thương hiệu",
+      example: "We plan to extend our product range to appeal to younger shoppers.",
+      exampleVi: "Chúng tôi dự định mở rộng dòng sản phẩm để thu hút khách hàng trẻ hơn.",
+      tag: "Bài 03 · Marketing",
+      source: "Market Leader Pre-Inter, Unit 7 p.63"
+    },
+    {
+      id: "fc-33",
+      phrase: "sales forecast",
+      ipa: "/seɪlz ˈfɔː.kɑːst/",
+      stress: "SALES FOR-cast",
+      meaning: "Dự báo doanh số (con số công ty dự tính sẽ bán được trong một giai đoạn)",
+      example: "After six months, sales were 20% above our initial sales forecast.",
+      exampleVi: "Sau 6 tháng, doanh số đã vượt 20% so với dự báo doanh số ban đầu.",
+      tag: "Bài 03 · Marketing",
+      source: "Market Leader Pre-Inter, Unit 7 p.63"
+    },
+    {
+      id: "fc-34",
+      phrase: "advertising budget",
+      ipa: "/ˈæd.və.taɪ.zɪŋ ˈbʌdʒ.ɪt/",
+      stress: "AD-ver-ti-zing BU-dget",
+      meaning: "Ngân sách quảng cáo",
+      example: "We need to allocate our advertising budget wisely across digital and retail.",
+      exampleVi: "Chúng ta cần phân bổ ngân sách quảng cáo hợp lý giữa digital và bán lẻ.",
+      tag: "Bài 03 · Marketing",
+      source: "Market Leader Pre-Inter, Unit 7 p.63"
+    },
+    {
+      id: "fc-35",
+      phrase: "product launch",
+      ipa: "/ˈprɒd.ʌkt lɔːntʃ/",
+      stress: "PRO-duct LAUNCH",
+      meaning: "Sự kiện / chiến dịch ra mắt sản phẩm mới ra thị trường",
+      example: "The product launch was a huge success thanks to strong social buzz.",
+      exampleVi: "Đợt ra mắt sản phẩm thành công vang dội nhờ độ thảo luận mạnh trên mạng xã hội.",
+      tag: "Bài 03 · Marketing",
+      source: "Market Leader Pre-Inter, Unit 7 p.63 & Unit 12 p.107"
     }
   ],
 
@@ -407,6 +576,98 @@ window.VANN_DATA = {
       explanation: "Cấu trúc: 'propose + V-ing' (đề xuất làm gì). 'I propose swapping it with...' nghe cực kỳ gọn và chuyên nghiệp trong email!",
       source: "Cambridge Dictionary — propose",
       sourceUrl: "https://dictionary.cambridge.org/dictionary/english/propose"
+    },
+    // === QUIZ KIỂM TRA TỔNG HỢP BÀI 01 – 02 – 03 ===
+    {
+      id: "q-9",
+      category: "Bài 01 · Email chuẩn quốc tế",
+      wrongSentence: "I look forward to hear from you soon.",
+      prompt: "Câu kết email nào dưới đây ĐÚNG ngữ pháp 100%?",
+      options: [
+        "I look forward to hear from you soon.",
+        "I look forward to hearing from you soon.",
+        "I am looking forward hear from you soon.",
+        "I look forward for hearing from you soon."
+      ],
+      correctIndex: 1,
+      explanation: "'to' trong 'look forward to' là giới từ nên động từ phía sau BẮT BUỘC ở dạng V-ing ('hearing', 'working', 'meeting').",
+      source: "Cambridge Dictionary — look forward to",
+      sourceUrl: "https://dictionary.cambridge.org/dictionary/english/look-forward-to-sth"
+    },
+    {
+      id: "q-10",
+      category: "Bài 02 · Họp team Marketing",
+      wrongSentence: "Khi họp, đồng nghiệp đi lạc đề sang chuyện giá cả trong khi nhóm đang chốt ngày ra mắt.",
+      prompt: "Câu nào chuẩn lịch sự từ sách Market Leader để kéo cuộc họp về trọng tâm?",
+      options: [
+        "Stop talking about price! Talk about launch date!",
+        "Hold on a minute. Let's get back to the point — we're discussing the launch date.",
+        "You are wrong. Let's change to the point.",
+        "Please help back to the point of launch date."
+      ],
+      correctIndex: 1,
+      explanation: "'Hold on a minute' + 'Let's get back to the point' là cặp mẫu câu điều phối cuộc họp cực kỳ lịch sự và dứt khoát!",
+      source: "Market Leader Pre-Inter, Unit 4 p.39"
+    },
+    {
+      id: "q-11",
+      category: "Bài 02 · Phản biện lịch sự",
+      wrongSentence: "Bạn không đồng tình với đề xuất cắt ngân sách quảng cáo trong cuộc họp.",
+      prompt: "Cách diễn đạt phản biện chuyên nghiệp nhất ở môi trường quốc tế là:",
+      options: [
+        "No, your idea is bad.",
+        "I'm afraid I don't agree with cutting the advertising budget.",
+        "I don't agree you about cutting budget.",
+        "I am disagreeing with this budget."
+      ],
+      correctIndex: 1,
+      explanation: "Dùng 'I'm afraid I don't agree with...' (không dùng 'I am disagreeing') để giữ sự tôn trọng mà vẫn rõ lập trường.",
+      source: "Market Leader Pre-Inter, Unit 4 p.39"
+    },
+    {
+      id: "q-12",
+      category: "Bài 03 · Cụm từ Marketing",
+      wrongSentence: "Dự báo doanh số quý tới của dòng sản phẩm mới.",
+      prompt: "Chọn đúng cụm từ tiếng Anh chuyên ngành cho 'Dự báo doanh số':",
+      options: [
+        "sales figures",
+        "sales target",
+        "sales forecast",
+        "market share"
+      ],
+      correctIndex: 2,
+      explanation: "Phân biệt 3 cụm dễ nhầm (Unit 7 p.63): 'sales forecast' = dự báo doanh số; 'sales target' = mục tiêu doanh số; 'sales figures' = số liệu doanh số đã bán được.",
+      source: "Market Leader Pre-Inter, Unit 7 p.63"
+    },
+    {
+      id: "q-13",
+      category: "Bài 03 · Cụm từ Marketing",
+      wrongSentence: "Đảm bảo sản phẩm mới nhắm đúng nhóm khách hàng có độ tuổi & thu nhập phù hợp.",
+      prompt: "Hoàn thành câu: 'How can we make sure our new product range is targeted at the right ______?'",
+      options: [
+        "market segment",
+        "advertising agency",
+        "product lifecycle",
+        "consumer goods"
+      ],
+      correctIndex: 0,
+      explanation: "'market segment' = phân khúc thị trường (nhóm khách hàng có đặc điểm độ tuổi, thu nhập, hành vi tương đồng).",
+      source: "Market Leader Pre-Inter, Unit 7 p.63 & Revision C p.86"
+    },
+    {
+      id: "q-14",
+      category: "Bài 03 · Vòng đời sản phẩm",
+      wrongSentence: "Sắp xếp đúng thứ tự ra mắt một sản phẩm mới (Market Leader Unit 12).",
+      prompt: "Động từ nào mang nghĩa 'ngừng sản xuất / ngừng kinh doanh' một sản phẩm?",
+      options: [
+        "modify",
+        "distribute",
+        "discontinue",
+        "promote"
+      ],
+      correctIndex: 2,
+      explanation: "'discontinue' = ngừng sản xuất/ngừng bán; 'modify' = chỉnh sửa cải tiến; 'distribute' = phân phối; 'promote' = quảng bá.",
+      source: "Market Leader Pre-Inter, Unit 12 p.107"
     }
   ],
 
@@ -522,22 +783,43 @@ window.VANN_DATA = {
 
   writingPrompts: [
     {
+      id: "wp-b01",
+      title: "Bài 01 (Lộ trình) · Email mời đối tác & xin xác nhận lịch",
+      level: "Bài 01 · Market Leader p.133",
+      scenario: "Viết một email bán-trang-trọng (semi-formal, 5–7 câu) gửi đối tác tên Tony để mời anh ấy tham dự buổi giới thiệu dòng sản phẩm mới (product launch) vào chiều thứ Năm tuần tới, nhấn mạnh cứ thoải mái dẫn thêm đồng nghiệp (feel free to...) và xin xác nhận trước thứ Ba.",
+      targetPhrases: ["product launch", "Please feel free to", "Could you please confirm", "I look forward to hearing"]
+    },
+    {
+      id: "wp-b02",
+      title: "Bài 02 (Lộ trình) · Email tóm tắt sau cuộc họp Marketing",
+      level: "Bài 02 · Market Leader Unit 4 p.39",
+      scenario: "Viết email ngắn (6–8 câu) gửi team sau buổi họp chốt kế hoạch chiến dịch Quý tới: nêu lại mục tiêu chính (The main aim...), tóm tắt 2 quyết định đã chốt (ngân sách quảng cáo & phân khúc thị trường mục tiêu) và nhắc hạn gửi bản nháp.",
+      targetPhrases: ["let's recap", "advertising budget", "market segment", "stay on schedule"]
+    },
+    {
+      id: "wp-b03",
+      title: "Bài 03 (Lộ trình) · Viết đoạn giới thiệu sản phẩm mới (Copy ngắn)",
+      level: "Bài 03 · Market Leader Unit 7 & 12",
+      scenario: "Viết 1 đoạn content/email ngắn (6–8 câu) giới thiệu sản phẩm mới trong dòng sản phẩm bán lẻ (product range) của bạn: nêu 2 điểm nổi bật đánh đúng hành vi khách hàng (consumer behaviour) và lời kêu gọi dùng thử.",
+      targetPhrases: ["product range", "consumer behaviour", "regain the top spot", "go live"]
+    },
+    {
       id: "wp-1",
-      title: "Email báo trễ tiến độ & đề xuất phương án",
-      level: "B1 → B2 · Email",
+      title: "Ôn Bài 00A · Email báo trễ thiết kế & đề xuất phương án",
+      level: "Ôn lỗi 00A · Email",
       scenario: "Agency gửi bản thiết kế Key Visual cho chiến dịch cuối tháng bị trễ 2 ngày. Hãy viết email ngắn (5–7 câu) gửi sếp Alex để báo tình hình, đề xuất phương án dự phòng để giữ đúng lịch (stay on schedule) và xin duyệt trước 5 giờ chiều.",
       targetPhrases: ["visuals", "stay on schedule", "propose swapping", "go ahead with"]
     },
     {
       id: "wp-2",
-      title: "Tin nhắn Slack/Teams nhắc đồng nghiệp duyệt bài",
-      level: "B1 → B2 · Chat",
+      title: "Ôn Bài 00A · Tin nhắn Slack/Teams nhắc đồng nghiệp duyệt bài",
+      level: "Ôn lỗi 00A · Chat",
       scenario: "Nhắn đồng nghiệp nước ngoài tên Sam hỏi lịch sự xem bạn ấy đã xem bản nháp bài đăng ra mắt (launch post) bạn gửi hôm qua chưa, và nhờ góp ý trước 3 giờ chiều để kịp lên sóng (go live).",
       targetPhrases: ["Have you had a chance to look at", "launch post", "I'd really appreciate your feedback", "go live"]
     },
     {
       id: "wp-3",
-      title: "Tự do: Dán Email / Chat / Content công việc thật của bạn",
+      title: "Tự do · Dán Email / Chat / Content công việc thật của bạn",
       level: "Thực chiến 100%",
       scenario: "Bạn có email, tin nhắn hoặc đoạn content Marketing thật cần gửi hôm nay? Cứ gõ hoặc dán vào đây để AI sửa 2 mức và rút ra bài học từ chính công việc thật của bạn!",
       targetPhrases: []
@@ -546,22 +828,36 @@ window.VANN_DATA = {
 
   speakingPrompts: [
     {
+      id: "sp-b02",
+      title: "Bài 02 (Lộ trình) · Điều phối 1 phút họp team Marketing",
+      level: "Bài 02 · Market Leader Unit 4 p.39",
+      scenario: "Đóng vai Brand Manager chủ trì cuộc họp 1 phút: (1) Nêu mục tiêu buổi họp (The main aim of the meeting is to...), (2) Nêu quan điểm ủng hộ chạy chiến dịch sớm (I'm in favour of...), (3) Phản biện lịch sự ý kiến cắt ngân sách (I'm afraid I don't agree...), và (4) Chốt lại (OK, let's recap...).",
+      focusErrors: ["The main aim...", "I'm in favour of...", "advertising budget", "âm cuối -s/-d/-p"]
+    },
+    {
+      id: "sp-b03",
+      title: "Bài 03 (Lộ trình) · Thuyết trình kế hoạch Product Launch (1 phút)",
+      level: "Bài 03 · Market Leader Unit 7 p.63",
+      scenario: "Thuyết trình ngắn cho sếp về kế hoạch ra mắt sản phẩm mới (product launch) theo khung PREP: nhắm vào phân khúc nào (market segment), hành vi khách hàng ra sao (consumer behaviour), và kỳ vọng tăng thị phần (market share) thế nào.",
+      focusErrors: ["market segment / market share", "consumer behaviour", "campaign (/kæmˈpeɪn/ không có s)", "CA-te-go-ry"]
+    },
+    {
       id: "sp-1",
-      title: "Thuyết trình ngắn 1 phút: Giới thiệu công việc Brand Manager",
-      level: "Bài 00B · Phản xạ",
+      title: "Ôn Bài 00B · Giới thiệu công việc Brand Manager (1 phút)",
+      level: "Ôn lỗi 00B · Phản xạ",
       scenario: "Nói lại bản nâng cấp giới thiệu công việc của bạn trong ngành bán lẻ (retail sector): nhiệm vụ chính (lập kế hoạch, phân bổ ngân sách, dẫn dắt team) và điều bạn yêu thích nhất. Chú ý sửa âm cuối (-s/-d/-p) và trọng âm CA-te-go-ry, stra-TE-gic!",
       focusErrors: ["CA-te-go-ry", "tasks / budgets / members", "I work (không nói I working)", "cấu trúc song song V-ing"]
     },
     {
       id: "sp-2",
-      title: "Họp team Marketing: Đề xuất đổi hướng quảng cáo",
+      title: "Thực chiến · Đề xuất đổi hướng quảng cáo truyền thống",
       level: "B1+ → B2 · Thuyết trình",
-      scenario: "Trong cuộc họp 1 phút, hãy trình bày theo khung PREP (Ý chính → Lý do → Ví dụ → Chốt lại): Khách hàng đang ngày càng 'lờn' với quảng cáo truyền thống (resistant to traditional ads), bạn đề xuất thử KOL / nội dung kể chuyện (storytelling).",
+      scenario: "Trong cuộc họp 1 phút, hãy trình bày theo khung PREP: Khách hàng đang ngày càng 'lờn' với quảng cáo truyền thống (resistant to traditional ads), bạn đề xuất thử KOL / nội dung kể chuyện (storytelling).",
       focusErrors: ["resistant to", "ads (/ædz/)", "campaign (/kæmˈpeɪn/ không có s)", "Thursday (/θ/)"]
     },
     {
       id: "sp-3",
-      title: "Nói tự do về bất kỳ chủ đề công việc / đời sống nào",
+      title: "Tự do · Nói về bất kỳ chủ đề công việc / đời sống nào",
       level: "Tự do 100%",
       scenario: "Bấm nút ghi âm và nói 30 giây – 2 phút về ngày hôm nay của bạn hoặc 1 ý tưởng chiến dịch bạn đang ấp ủ. AI sẽ nghe trực tiếp giọng bạn, bắt lỗi phát âm và sửa 2 mức!",
       focusErrors: ["Phát âm âm cuối", "Trọng âm từ dài", "Ngữ điệu tự nhiên"]
