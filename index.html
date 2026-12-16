@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Vann English" />
+  <title>Vann's English Studio — B1 → B2+</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="confetti-container" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="avatar-badge">V</div>
+        <div>
+          <div class="greeting">Chào Vann 👋</div>
+          <div class="sub-role">Brand Manager · B1+ → B2+</div>
+        </div>
+      </div>
+      <div class="topbar-stats">
+        <button class="stat-pill streak-pill" id="btn-open-reminder" title="Đặt lịch nhắc học hàng ngày">
+          <span>🔥</span>
+          <span id="streak-count">1</span>
+        </button>
+        <div class="stat-pill xp-pill" title="Điểm kinh nghiệm & Cấp độ">
+          <span>⚡</span>
+          <span id="xp-count">0</span> XP
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT VIEWS -->
+    <main class="main-content">
+      <!-- TAB 1: DASHBOARD (HÔM NAY) -->
+      <section id="view-home" class="view active">
+        <div class="hero-card">
+          <div class="hero-top">
+            <div>
+              <span class="level-chip" id="level-label">Lv.1 · B1 Explorer</span>
+              <h1 class="hero-title">Mục tiêu hôm nay</h1>
+              <p class="hero-sub" id="hero-motivation">Chỉ cần 10–15 phút mỗi ngày để giữ chuỗi lửa và bứt phá lên B2!</p>
+            </div>
+            <div class="ring-wrap" aria-label="Tiến độ hôm nay">
+              <svg class="progress-ring" width="76" height="76" viewBox="0 0 76 76">
+                <circle class="ring-bg" cx="38" cy="38" r="32" />
+                <circle class="ring-fill" id="daily-ring" cx="38" cy="38" r="32" stroke-dasharray="201.06" stroke-dashoffset="201.06" />
+              </svg>
+              <div class="ring-text">
+                <span id="daily-done">0</span><small>/10</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="xp-bar-wrap">
+            <div class="xp-bar-meta">
+              <span id="xp-progress-text">0 / 100 XP để lên Lv.2</span>
+              <span id="daily-status-badge">Chưa đạt mục tiêu ngày</span>
+            </div>
+            <div class="xp-bar-track">
+              <div class="xp-bar-fill" id="xp-bar-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="week-dots" id="week-dots" aria-label="Chuỗi học 7 ngày gần nhất"></div>
+
+          <div class="hero-actions">
+            <button class="btn-primary" id="btn-quick-write">✍️ Luyện Viết</button>
+            <button class="btn-secondary" id="btn-quick-speak">🎙️ Luyện Nói</button>
+          </div>
+        </div>
+
+        <!-- Adaptive Coach Card (Updates automatically after every Writing/Speaking session!) -->
+        <div class="card adaptive-card">
+          <div class="card-header-row">
+            <h2 class="card-title">🧭 Hướng điều chỉnh riêng cho bạn</h2>
+            <span class="chip-soft" id="adaptive-badge">Tự cập nhật</span>
+          </div>
+          <p class="adaptive-focus" id="adaptive-focus-text">Ưu tiên hiện tại: Xóa mẫu câu Việt–Anh (please help + V, list down), chắc cấu trúc need sb to V, sửa âm cuối (-s/-d/-p) & trọng âm CA-te-go-ry.</p>
+          <div class="error-tags-label">Các lỗi hệ thống đang theo dõi để giúp bạn tránh lặp lại:</div>
+          <div id="adaptive-errors-list" class="error-tags"></div>
+        </div>
+
+        <!-- Free AI Key Activation Card (0 VND Gemini Free Tier) -->
+        <div class="card ai-key-card">
+          <div class="card-header-row">
+            <h2 class="card-title">🤖 Chấm Nói & Viết bằng AI (Miễn phí 0đ)</h2>
+            <span class="status-dot-chip" id="ai-status-chip">⚪ Chế độ Offline</span>
+          </div>
+          <p class="card-desc">Để AI <strong>nghe trực tiếp giọng nói</strong> và <strong>sửa bài viết gạch đỏ ➔ xanh lá</strong> ngay trong App mà <strong>0 tốn token Antigravity</strong>, bạn chỉ cần dán 1 mã <strong>Gemini API Key miễn phí</strong> (0đ, không cần thẻ tín dụng):</p>
+          <div class="key-input-row">
+            <input type="password" id="gemini-key-input" class="key-input" placeholder="Dán mã AIza... vào đây (chỉ lưu trên máy bạn)" />
+            <button class="btn-save-key" id="btn-save-key">Lưu</button>
+          </div>
+          <div class="key-links-row">
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="tiny-link">🔑 Lấy mã miễn phí tại Google AI Studio (1 phút) ↗</a>
+            <button class="btn-text-danger hidden" id="btn-clear-key">Xóa mã</button>
+          </div>
+        </div>
+
+        <!-- Reminder Card -->
+        <div class="card reminder-card">
+          <div class="card-header-row">
+            <div>
+              <h2 class="card-title">🔔 Nhắc học tự động trên điện thoại</h2>
+              <p class="card-desc">Chọn giờ rảnh mỗi ngày để điện thoại tự reo chuông nhắc học (kể cả khi tắt web).</p>
+            </div>
+          </div>
+          <div class="reminder-controls">
+            <label class="time-label" for="reminder-time">Giờ nhắc:</label>
+            <input type="time" id="reminder-time" value="20:30" class="time-input" />
+            <button class="btn-accent" id="btn-download-ics">📅 Thêm vào Lịch điện thoại</button>
+          </div>
+        </div>
+
+        <!-- 4 Skills Evaluation Card -->
+        <div class="card">
+          <div class="card-header-row">
+            <h2 class="card-title">📊 Đo lường 4 kỹ năng của Vann</h2>
+            <span class="chip-soft">Tự cập nhật sau mỗi bài</span>
+          </div>
+          <div id="skills-list" class="skills-list"></div>
+          <div class="review-counters">
+            <div class="counter-box">
+              <div class="counter-num"><span id="mastered-vocab-count">0</span> / <span id="total-vocab-count">20</span></div>
+              <div class="counter-label">Cụm từ đã thuộc</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num"><span id="graded-sessions-count">2</span></div>
+              <div class="counter-label">Bài đã chấm</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num"><span id="best-quiz-score">0</span>%</div>
+              <div class="counter-label">Điểm Quiz cao nhất</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Badges Card -->
+        <div class="card">
+          <div class="card-header-row">
+            <h2 class="card-title">🏆 Huy hiệu động lực</h2>
+            <span class="chip-soft" id="badges-summary">0 / 5</span>
+          </div>
+          <div id="badges-grid" class="badges-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: FLASHCARDS (TỪ VỰNG) -->
+      <section id="view-vocab" class="view">
+        <div class="section-head">
+          <h2 class="section-title">🃏 Kho Cụm Từ Marketing & Công Sở</h2>
+          <p class="section-sub">Từ mới rút ra từ các bài Viết & Nói của bạn sẽ tự động được thêm vào đây!</p>
+        </div>
+
+        <div class="filter-row" id="vocab-filters">
+          <button class="filter-chip active" data-filter="all">Tất cả (<span id="count-all">20</span>)</button>
+          <button class="filter-chip" data-filter="review">Cần ôn (<span id="count-review">20</span>)</button>
+          <button class="filter-chip" data-filter="mastered">Đã thuộc (<span id="count-mastered">0</span>)</button>
+        </div>
+
+        <div id="flashcard-stage" class="flashcard-stage">
+          <div class="card-counter" id="fc-counter">Thẻ 1 / 20</div>
+
+          <div class="flip-scene" id="flip-scene">
+            <div class="flip-card" id="flip-card">
+              <div class="flip-face flip-front">
+                <span class="fc-tag" id="fc-tag">Bài 00A</span>
+                <div class="fc-phrase" id="fc-phrase">...</div>
+                <div class="fc-ipa" id="fc-ipa">...</div>
+                <div class="fc-stress" id="fc-stress">...</div>
+                <div class="audio-btn-row" onclick="event.stopPropagation()">
+                  <button class="btn-audio" id="btn-speak-normal">🔊 Nghe chuẩn</button>
+                  <button class="btn-audio slow" id="btn-speak-slow">🐢 Nghe chậm</button>
+                </div>
+                <div class="tap-hint">👆 Chạm lật thẻ · 👈👉 Vuốt chuyển thẻ</div>
+              </div>
+              <div class="flip-face flip-back">
+                <span class="fc-tag back-tag">Nghĩa & Cách dùng</span>
+                <div class="fc-meaning" id="fc-meaning">...</div>
+                <div class="fc-example-box">
+                  <div class="fc-example-en" id="fc-example">...</div>
+                  <div class="fc-example-vi" id="fc-example-vi">...</div>
+                  <button class="btn-audio mini" id="btn-speak-example" onclick="event.stopPropagation()">🔊 Nghe cả câu mẫu</button>
+                </div>
+                <div class="user-sentence-box" onclick="event.stopPropagation()">
+                  <input type="text" id="fc-user-sentence" class="user-sentence-input" placeholder="✍️ Tự đặt 1 câu công việc với cụm này (+15 XP)..." />
+                  <button class="btn-save-sentence" id="btn-save-sentence">Lưu</button>
+                </div>
+                <div class="fc-source" id="fc-source"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc-actions">
+            <button class="btn-review-again" id="btn-fc-again">🔄 Chưa chắc, ôn lại</button>
+            <button class="btn-mastered" id="btn-fc-master">✅ Đã dùng được (+10 XP)</button>
+          </div>
+          <div class="fc-nav-row">
+            <button class="btn-ghost" id="btn-fc-prev">← Thẻ trước</button>
+            <button class="btn-ghost" id="btn-fc-next">Thẻ tiếp →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: WRITING LAB (LUYỆN VIẾT & CHẤM TRỰC TIẾP) -->
+      <section id="view-write" class="view">
+        <div class="section-head">
+          <h2 class="section-title">✍️ Phòng Luyện Viết Thực Chiến</h2>
+          <p class="section-sub">Viết email/chat/content và nhận sửa <strong>gạch đỏ ➔ xanh lá + Bản nâng cấp Mức 2</strong>, tự động cập nhật lỗi & từ mới!</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row" style="margin-bottom:8px;">
+            <label class="field-label" for="write-prompt-select" style="margin:0;">Chọn tình huống luyện viết:</label>
+            <button class="btn-ai-gen" id="btn-gen-write-prompt">✨ Tạo đề mới theo lỗi</button>
+          </div>
+          <select id="write-prompt-select" class="select-input"></select>
+          <div class="scenario-box" id="write-scenario-box"></div>
+          <div class="target-phrases-row" id="write-target-phrases"></div>
+
+          <label class="field-label" for="write-textarea" style="margin-top:12px;">Bài viết tiếng Anh của bạn:</label>
+          <textarea id="write-textarea" class="text-area" rows="6" placeholder="Viết tự nhiên bằng tiếng Anh ở đây (không cần dùng Google Dịch, cứ viết thật để hệ thống bắt đúng lỗi cho bạn)..."></textarea>
+          <div class="textarea-meta">
+            <span id="write-word-count">0 từ</span>
+            <span class="meta-tip">💡 Chú ý tránh: please help + V, list down, need sb + V</span>
+          </div>
+
+          <div class="action-stack">
+            <button class="btn-primary-solid full-width" id="btn-grade-writing">🤖 Chấm & Sửa bài trực tiếp (+25 XP)</button>
+            <button class="btn-outline-full" id="btn-copy-write-gemini">📋 Copy bài + Quy tắc gửi app Gemini miễn phí</button>
+          </div>
+        </div>
+
+        <!-- Writing Evaluation Result -->
+        <div id="write-result-card" class="card result-eval-card hidden">
+          <div class="card-header-row">
+            <h3 class="card-title">📝 Kết quả chấm bài Viết</h3>
+            <span class="score-pill" id="write-score-pill">0 / 100</span>
+          </div>
+
+          <div class="eval-block">
+            <div class="eval-label">1. Sửa trực tiếp trên bài gốc (Gạch đỏ ➔ Xanh lá):</div>
+            <div class="eval-html-box" id="write-inline-html"></div>
+          </div>
+
+          <div class="eval-block">
+            <div class="eval-label">2. Bản nâng cấp tự nhiên chuẩn Brand Manager (Mức 2):</div>
+            <div class="eval-upgrade-box" id="write-upgrade-box"></div>
+          </div>
+
+          <div class="eval-block">
+            <div class="eval-label">3. Lỗi trọng tâm đã ghi nhận vào bộ nhớ thích ứng:</div>
+            <ul class="eval-list" id="write-errors-list"></ul>
+          </div>
+
+          <div class="eval-block">
+            <div class="eval-label">4. Từ vựng mới đã tự động thêm vào kho Flashcard:</div>
+            <div class="new-vocab-chips" id="write-new-vocab"></div>
+          </div>
+
+          <div class="eval-block next-step-block">
+            <div class="eval-label">🧭 Hướng điều chỉnh cho bài tiếp theo:</div>
+            <p class="eval-next-text" id="write-next-focus"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SPEAKING & PRONUNCIATION LAB (LUYỆN NÓI & CHẤM PHÁT ÂM) -->
+      <section id="view-speak" class="view">
+        <div class="section-head">
+          <h2 class="section-title">🎙️ Phòng Luyện Nói & Chấm Phát Âm</h2>
+          <p class="section-sub">Tự ghi âm ngay tại đây để AI nghe chấm phát âm & phản xạ, hoặc luyện nhanh 8 âm trọng điểm!</p>
+        </div>
+
+        <!-- Live Recording & AI Grading Card -->
+        <div class="card speak-lab-card">
+          <div class="card-header-row" style="margin-bottom:8px;">
+            <label class="field-label" for="speak-prompt-select" style="margin:0;">Chọn chủ đề nói:</label>
+            <button class="btn-ai-gen" id="btn-gen-speak-prompt">✨ Tạo đề mới theo lỗi</button>
+          </div>
+          <select id="speak-prompt-select" class="select-input"></select>
+          <div class="scenario-box" id="speak-scenario-box"></div>
+          <div class="target-phrases-row" id="speak-focus-errors"></div>
+
+          <div class="recorder-box">
+            <div class="rec-status-row">
+              <span class="rec-dot" id="rec-dot"></span>
+              <span id="rec-status-text">Sẵn sàng ghi âm (30 giây – 2 phút)</span>
+              <span class="rec-timer" id="rec-timer">00:00</span>
+            </div>
+            <div class="rec-controls">
+              <button class="btn-record" id="btn-toggle-record">🔴 Bắt đầu ghi âm</button>
+              <button class="btn-secondary-dark" id="btn-live-speech">⚡ Nói thử hiện chữ (0đ)</button>
+            </div>
+            <div id="live-transcript-box" class="live-transcript hidden">
+              <div class="live-label">🎙️ Máy nghe được giọng bạn:</div>
+              <div id="live-transcript-text" class="live-text">...</div>
+            </div>
+            <audio id="rec-playback" controls class="audio-player hidden"></audio>
+            <button class="btn-primary-solid full-width hidden" id="btn-grade-speaking" style="margin-top:10px;">🤖 AI Nghe & Chấm phát âm ngay (+30 XP)</button>
+          </div>
+        </div>
+
+        <!-- Speaking Evaluation Result -->
+        <div id="speak-result-card" class="card result-eval-card hidden">
+          <div class="card-header-row">
+            <h3 class="card-title">🎙️ Kết quả chấm Nói & Phát âm</h3>
+            <span class="score-pill" id="speak-score-pill">0 / 100</span>
+          </div>
+
+          <div class="eval-block">
+            <div class="eval-label">1. Nhận xét phát âm & sửa trực tiếp (Gạch đỏ ➔ Xanh lá):</div>
+            <div class="eval-html-box" id="speak-inline-html"></div>
+          </div>
+
+          <div class="eval-block">
+            <div class="eval-label">2. Bản nói nâng cấp tự nhiên chuẩn Brand Manager:</div>
+            <div class="eval-upgrade-box" id="speak-upgrade-box"></div>
+          </div>
+
+          <div class="eval-block">
+            <div class="eval-label">3. Lỗi phát âm / ngữ pháp đã lưu vào bộ nhớ thích ứng:</div>
+            <ul class="eval-list" id="speak-errors-list"></ul>
+          </div>
+
+          <div class="eval-block">
+            <div class="eval-label">4. Từ mới đã tự động thêm vào kho Flashcard:</div>
+            <div class="new-vocab-chips" id="speak-new-vocab"></div>
+          </div>
+
+          <div class="eval-block next-step-block">
+            <div class="eval-label">🧭 Hướng điều chỉnh cho buổi nói sau:</div>
+            <p class="eval-next-text" id="speak-next-focus"></p>
+          </div>
+        </div>
+
+        <!-- 8 Target Pronunciation Drills -->
+        <div class="section-head" style="margin-top:18px;">
+          <h3 class="card-title">🔊 Luyện nhanh 8 âm & trọng âm của Vann</h3>
+          <p class="section-sub">Bấm nghe chuẩn / nghe chậm, hoặc bấm <strong>🎙️ Đọc thử</strong> để máy chấm ngay 0đ!</p>
+        </div>
+        <div id="pron-list" class="pron-list"></div>
+      </section>
+
+      <!-- TAB 5: QUIZ, LỘ TRÌNH & SAO LƯU -->
+      <section id="view-quiz" class="view">
+        <div class="section-head">
+          <h2 class="section-title">🎯 Quiz Sửa Lỗi Việt–Anh & Lộ Trình</h2>
+          <p class="section-sub">Luyện phản xạ chọn câu chuẩn quốc tế & tự tạo bộ câu hỏi mới từ chính lỗi gần đây của bạn.</p>
+          <div class="quiz-gen-row">
+            <button class="btn-ai-gen full" id="btn-gen-quiz">✨ Tạo 5 câu Quiz mới từ lỗi gần đây của tôi</button>
+            <button class="btn-ghost hidden" id="btn-reset-default-quiz">↩️ Bộ Quiz gốc</button>
+          </div>
+        </div>
+
+        <div id="quiz-container" class="card quiz-card">
+          <div class="quiz-top">
+            <span class="chip-soft" id="quiz-category">Sửa lỗi Việt–Anh</span>
+            <span class="quiz-progress-text" id="quiz-progress">Câu 1 / 8</span>
+          </div>
+          <div class="wrong-box">
+            <div class="wrong-label">Câu gốc / Tình huống:</div>
+            <div class="wrong-text" id="quiz-wrong-text">...</div>
+          </div>
+          <h3 class="quiz-prompt" id="quiz-prompt">...</h3>
+          <div id="quiz-options" class="quiz-options"></div>
+
+          <div id="quiz-feedback" class="quiz-feedback hidden">
+            <div class="feedback-title" id="feedback-title"></div>
+            <p class="feedback-body" id="feedback-body"></p>
+            <div class="feedback-source" id="feedback-source"></div>
+            <button class="btn-primary-solid full-width" id="btn-quiz-next">Câu tiếp theo →</button>
+          </div>
+        </div>
+
+        <div id="quiz-result" class="card quiz-result hidden">
+          <div class="result-emoji">🎉</div>
+          <h3 class="result-title">Hoàn thành bài luyện tập!</h3>
+          <div class="result-score" id="result-score">0 / 8</div>
+          <p class="result-msg" id="result-msg"></p>
+          <button class="btn-primary-solid full-width" id="btn-quiz-restart">🔄 Làm lại để đạt 100%</button>
+        </div>
+
+        <div class="card roadmap-card">
+          <h2 class="card-title">🗺️ Lộ trình B1 → B2+ (Brand Manager)</h2>
+          <div id="roadmap-list" class="roadmap-list"></div>
+        </div>
+
+        <div class="card backup-card">
+          <h2 class="card-title">💾 Sao lưu & Khôi phục tiến độ</h2>
+          <p class="card-desc">Tiến độ, câu bạn đặt & từ mới tự động lưu trên máy này. Dùng nút dưới đây nếu muốn chuyển sang điện thoại mới:</p>
+          <div class="backup-actions">
+            <button class="btn-primary-solid" id="btn-backup">📤 Copy mã sao lưu</button>
+            <button class="btn-outline" id="btn-restore">📥 Dán mã khôi phục</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION (5 TABS) -->
+    <nav class="bottom-nav" aria-label="Điều hướng chính">
+      <button class="nav-item active" data-tab="view-home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Hôm nay</span>
+      </button>
+      <button class="nav-item" data-tab="view-vocab">
+        <span class="nav-icon">🃏</span>
+        <span class="nav-label">Từ vựng</span>
+      </button>
+      <button class="nav-item" data-tab="view-write">
+        <span class="nav-icon">✍️</span>
+        <span class="nav-label">Viết</span>
+      </button>
+      <button class="nav-item" data-tab="view-speak">
+        <span class="nav-icon">🎙️</span>
+        <span class="nav-label">Nói</span>
+      </button>
+      <button class="nav-item" data-tab="view-quiz">
+        <span class="nav-icon">🎯</span>
+        <span class="nav-label">Quiz</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "Vann's English Studio — B1 lên B2+",
+  "short_name": "Vann English",
+  "description": "Web App tự học tiếng Anh thực chiến cho Brand Manager (Marketing & Retail) — 0 đồng, dùng 24/24.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "orientation": "portrait"
+}
